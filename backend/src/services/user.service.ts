@@ -50,8 +50,22 @@ export const deleteUser = async (id: number) => {
 export const fetchAndStoreUsers = async () => {
     try {
         // Fetch users from third-party API as specified in requirements
-        const thirdPartyApiUrl = process.env.THIRD_PARTY_API_URL || 'https://reqres.in/api';
-        const response = await axios.get(`${thirdPartyApiUrl}/users`);
+        const apiUrl = process.env.API_URL;
+        const apiKey = process.env.API_KEY;
+        
+        if (!apiUrl) {
+            throw new Error("API_URL environment variable is required");
+        }
+        
+        if (!apiKey) {
+            throw new Error("API_KEY environment variable is required");
+        }
+        
+        const response = await axios.get(apiUrl, {
+            headers: {
+                'Authorization': `Bearer ${apiKey}`
+            }
+        });
         const users = response.data.data;
         console.log(`Fetched ${users.length} users from reqres.in`);
 
